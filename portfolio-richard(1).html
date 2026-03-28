@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tchassema Abalakata — Développeur Backend</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060d18;
+    --bg2: #0a1628;
+    --bg3: #0f1e35;
+    --blue: #2979ff;
+    --blue-light: #5c9aff;
+    --blue-glow: rgba(41,121,255,0.18);
+    --blue-border: rgba(41,121,255,0.25);
+    --text: #e8f0fe;
+    --text-muted: #7a94b8;
+    --text-dim: #3d5a80;
+    --accent: #00e5ff;
+    --white: #ffffff;
+    --card: rgba(10,22,40,0.8);
+    --radius: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND GRID ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(41,121,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(41,121,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(6,13,24,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--blue-border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--blue);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--blue-light); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 32px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(41,121,255,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--blue);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--blue);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 13px 28px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(41,121,255,0.35);
+  }
+
+  .btn-outline {
+    padding: 13px 28px;
+    background: transparent;
+    color: var(--blue-light);
+    border: 1px solid var(--blue-border);
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--blue);
+    background: var(--blue-glow);
+  }
+
+  /* Hero photo */
+  .hero-photo {
+    position: relative;
+  }
+
+  .hero-photo-frame {
+    width: 220px; height: 220px;
+    border-radius: 16px;
+    border: 2px solid var(--blue-border);
+    overflow: hidden;
+    position: relative;
+    background: var(--bg3);
+  }
+
+  .hero-photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(41,121,255,0.15), transparent);
+    z-index: 1;
+  }
+
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .hero-photo-placeholder svg {
+    width: 60px; height: 60px;
+    stroke: var(--blue);
+    opacity: 0.5;
+  }
+
+  .photo-corner {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: var(--blue);
+    border-style: solid;
+  }
+  .photo-corner.tl { top: -4px; left: -4px; border-width: 2px 0 0 2px; }
+  .photo-corner.tr { top: -4px; right: -4px; border-width: 2px 2px 0 0; }
+  .photo-corner.bl { bottom: -4px; left: -4px; border-width: 0 0 2px 2px; }
+  .photo-corner.br { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
+
+  /* Stats */
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--blue-border);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--blue-light);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    margin-bottom: 56px;
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-tag::before {
+    content: '//';
+    color: var(--text-dim);
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+  }
+
+  h2 span { color: var(--blue-light); }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 540px;
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 100px 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .about-text p strong {
+    color: var(--blue-light);
+    font-weight: 500;
+  }
+
+  .about-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .about-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    padding: 10px 18px;
+    border: 1px solid var(--blue-border);
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .about-link:hover {
+    color: var(--blue-light);
+    border-color: var(--blue);
+    background: var(--blue-glow);
+  }
+
+  .info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--blue-border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .info-card:hover { border-color: var(--blue); }
+
+  .info-icon {
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    background: var(--blue-glow);
+    border: 1px solid var(--blue-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .info-content {}
+  .info-label { font-size: 11px; color: var(--text-dim); font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase; }
+  .info-value { font-size: 14px; color: var(--text); margin-top: 2px; }
+
+  /* ── SKILLS ── */
+  #competences {
+    padding: 100px 0;
+    background: linear-gradient(180deg, transparent, rgba(10,22,40,0.5), transparent);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .skill-category {
+    background: var(--card);
+    border: 1px solid var(--blue-border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: all 0.3s;
+  }
+
+  .skill-category:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(41,121,255,0.1);
+  }
+
+  .skill-cat-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-cat-title::before {
+    content: '';
+    width: 16px; height: 1px;
+    background: var(--blue);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    background: rgba(41,121,255,0.08);
+    border: 1px solid rgba(41,121,255,0.2);
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover {
+    background: rgba(41,121,255,0.18);
+    color: var(--blue-light);
+    border-color: var(--blue);
+  }
+
+  /* ── PROJECTS ── */
+  #projets { padding: 100px 0; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--blue-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(41,121,255,0.12);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+    border-color: rgba(41,121,255,0.4);
+  }
+
+  .project-header {
+    padding: 24px 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .project-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    background: var(--blue-glow);
+    border: 1px solid var(--blue-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .project-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  .badge-stage {
+    color: #64ffda;
+    border-color: rgba(100,255,218,0.3);
+    background: rgba(100,255,218,0.06);
+  }
+
+  .badge-perso {
+    color: var(--blue-light);
+    border-color: var(--blue-border);
+    background: var(--blue-glow);
+  }
+
+  .badge-hackathon {
+    color: #ffb74d;
+    border-color: rgba(255,183,77,0.3);
+    background: rgba(255,183,77,0.06);
+  }
+
+  .badge-academic {
+    color: #ce93d8;
+    border-color: rgba(206,147,216,0.3);
+    background: rgba(206,147,216,0.06);
+  }
+
+  .project-body {
+    padding: 20px 24px;
+    flex: 1;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .project-desc {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .project-features {
+    list-style: none;
+    margin-bottom: 16px;
+  }
+
+  .project-features li {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding: 3px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .project-features li::before {
+    content: '▸';
+    color: var(--blue);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .stack-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    background: rgba(41,121,255,0.08);
+    border: 1px solid rgba(41,121,255,0.15);
+    color: var(--text-dim);
+  }
+
+  .project-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--blue-border);
+    display: flex;
+    gap: 12px;
+  }
+
+  .project-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--blue-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .project-link:hover { color: var(--accent); }
+
+  /* ── EXPERIENCES ── */
+  #experiences { padding: 100px 0; }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--blue-border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.3s;
+  }
+
+  .exp-card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 8px 32px rgba(41,121,255,0.1);
+  }
+
+  .exp-card.full-width { grid-column: span 2; }
+
+  .exp-icon { font-size: 28px; margin-bottom: 14px; }
+
+  .exp-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .exp-org {
+    font-size: 12px;
+    color: var(--blue-light);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 12px;
+  }
+
+  .exp-desc {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .exp-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--blue-glow);
+    border: 1px solid var(--blue-border);
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── FORMATION ── */
+  #formation { padding: 100px 0; }
+
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--blue), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 40px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -38px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 12px rgba(41,121,255,0.5);
+  }
+
+  .timeline-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .timeline-org {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 100px 0;
+    background: linear-gradient(180deg, transparent, rgba(10,22,40,0.8));
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: var(--card);
+    border: 1px solid var(--blue-border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .contact-item:hover {
+    border-color: var(--blue);
+    transform: translateX(4px);
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: var(--blue-glow);
+    border: 1px solid var(--blue-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-detail {}
+  .contact-label { font-size: 11px; color: var(--text-dim); font-family: 'Space Mono', monospace; }
+  .contact-value { font-size: 14px; color: var(--text); }
+
+  /* Contact form */
+  .contact-form {
+    background: var(--card);
+    border: 1px solid var(--blue-border);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+
+  .form-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    background: rgba(41,121,255,0.04);
+    border: 1px solid var(--blue-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--blue);
+    background: var(--blue-glow);
+  }
+
+  .form-textarea { min-height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 32px;
+    border-top: 1px solid var(--blue-border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .footer-text span { color: var(--blue); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 3px; height: 1em;
+    background: var(--blue);
+    margin-left: 4px;
+    vertical-align: text-bottom;
+    animation: blink 1s infinite;
+  }
+
+  .fade-in { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+  .delay-5 { animation-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-photo { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-card.full-width { grid-column: span 1; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .container { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TAR.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#experiences">Expériences</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag fade-in">Disponible pour un stage</div>
+      <h1 class="fade-in delay-1">Tchassema<br><span>Abalakata</span></h1>
+      <p class="hero-subtitle fade-in delay-2">
+        Développeur passionné par le <strong style="color:var(--blue-light)">développement logiciel</strong> et les <strong style="color:var(--blue-light)">bases de données décisionnelles</strong>. 
+        Étudiant en Génie Logiciel à l'École Polytechnique de Lomé, je conçois des APIs performantes et des systèmes robustes pensés pour durer.
+      </p>
+      <div class="hero-btns fade-in delay-3">
+        <a href="#projets" class="btn-primary">Voir mes projets</a>
+        <a href="#contact" class="btn-outline">Me contacter</a>
+      </div>
+      <div class="hero-stats fade-in delay-4">
+        <div class="stat-item">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">Projets</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">6 mois</span>
+          <span class="stat-label">Expérience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3A</span>
+          <span class="stat-label">Licence GL</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Hackathon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo fade-in delay-2">
+      <div class="photo-corner tl"></div>
+      <div class="photo-corner tr"></div>
+      <div class="photo-corner bl"></div>
+      <div class="photo-corner br"></div>
+      <div class="hero-photo-frame">
+        <!-- Remplace le src par le chemin de ta photo -->
+        <img id="profilePhoto" src="" alt="Richard Tchassema" style="width:100%;height:100%;object-fit:cover;display:none;" />
+        <div class="hero-photo-placeholder" id="photoPlaceholder">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="8" r="4" stroke-width="1.5"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Ajoute ta photo<br>ici</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">À propos</div>
+      <h2>Qui suis-<span>je</span> ?</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Je suis <strong>Tchassema Abalakata</strong>, étudiant en 3ème année de Licence Professionnelle en Génie Logiciel à l'<strong>École Polytechnique de Lomé</strong>, Université de Lomé (Togo).
+        </p>
+        <p>
+          Passionné par le <strong>développement logiciel back-end</strong> et les <strong>bases de données décisionnelles</strong>, j'ai acquis une solide expérience pratique lors d'un stage de 6 mois chez <strong>Nitch-CORP</strong>, une startup innovante, où j'ai participé au développement de produits réels en environnement agile.
+        </p>
+        <p>
+          J'aime concevoir des <strong>APIs performantes</strong>, des architectures événementielles et des systèmes pensés pour la scalabilité. Je suis actuellement à la recherche d'un <strong>stage de fin d'études</strong> pour préparer mon mémoire.
+        </p>
+        <div class="about-links">
+          <a href="https://github.com/Rich-123-source" target="_blank" class="about-link">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/richardtchassema" target="_blank" class="about-link">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.37 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+            LinkedIn
+          </a>
+          <a href="/cdn-cgi/l/email-protection#592b303a31382b3d2d3a31382a2a3c343868193e34383035773a3634" class="about-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-icon">🎓</div>
+          <div class="info-content">
+            <div class="info-label">Formation</div>
+            <div class="info-value">Licence GL — École Polytechnique de Lomé</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div class="info-content">
+            <div class="info-label">Localisation</div>
+            <div class="info-value">Lomé, Togo</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">💼</div>
+          <div class="info-content">
+            <div class="info-label">Disponibilité</div>
+            <div class="info-value">Stage de fin d'études — 2025/2026</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">🌍</div>
+          <div class="info-content">
+            <div class="info-label">Langues</div>
+            <div class="info-value">Français · Anglais · Éwé · Kabyé</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">⚡</div>
+          <div class="info-content">
+            <div class="info-label">Spécialité</div>
+            <div class="info-value">Back-end · API REST · Temps réel · Data</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Compétences</div>
+      <h2>Ma <span>Stack</span> technique</h2>
+      <p class="section-desc">Les technologies et outils que j'utilise pour construire des systèmes robustes et performants.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-title">Langages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Java 17+</span>
+          <span class="skill-tag">Java 21</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Frameworks</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">Spring Data JPA</span>
+          <span class="skill-tag">WebSocket / STOMP</span>
+          <span class="skill-tag">WebRTC</span>
+          <span class="skill-tag">Hibernate</span>
+          <span class="skill-tag">React</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Bases de données</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">SQL Server</span>
+          <span class="skill-tag">Data Warehouse</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">DevOps & Outils</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Docker Compose</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">GitLab</span>
+          <span class="skill-tag">MinIO</span>
+          <span class="skill-tag">Maven</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Documentation & API</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Swagger / OpenAPI</span>
+          <span class="skill-tag">SpringDoc</span>
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">Postman</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Leadership</span>
+          <span class="skill-tag">Travail en équipe</span>
+          <span class="skill-tag">Agilité</span>
+          <span class="skill-tag">Communication</span>
+          <span class="skill-tag">Initiative</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Projets</div>
+      <h2>Ce que j'ai <span>construit</span></h2>
+      <p class="section-desc">Des projets concrets allant de la messagerie temps réel à la génération de documents intelligents.</p>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Titan Chat — FEATURED -->
+      <div class="project-card featured">
+        <div class="project-header">
+          <div class="project-icon">💬</div>
+          <span class="project-badge badge-stage">Stage · Nitch-CORP</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Titan Chat</div>
+          <p class="project-desc">
+            Application de messagerie instantanée moderne avec appels audio/vidéo, gestion de groupes et partage de fichiers. Développée en environnement startup agile.
+          </p>
+          <ul class="project-features">
+            <li>Messagerie en temps réel via WebSocket (STOMP)</li>
+            <li>Appels audio/vidéo privés et de groupe avec WebRTC</li>
+            <li>Gestion de groupes avec rôles et permissions</li>
+            <li>Partage de fichiers multimédias (images, vidéos, docs) via MinIO</li>
+            <li>Notifications en temps réel</li>
+            <li>API REST complète documentée avec Swagger/OpenAPI</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-tag">Spring Boot 3.5.6</span>
+            <span class="stack-tag">Java 17+</span>
+            <span class="stack-tag">PostgreSQL 14+</span>
+            <span class="stack-tag">WebSocket</span>
+            <span class="stack-tag">WebRTC</span>
+            <span class="stack-tag">MinIO</span>
+            <span class="stack-tag">Hibernate 6.6</span>
+            <span class="stack-tag">Swagger</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <a href="https://github.com/Rich-123-source" target="_blank" class="project-link">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Code source
+          </a>
+        </div>
+      </div>
+
+      <!-- Titan Marketplace -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🏪</div>
+          <span class="project-badge badge-stage">Stage · Nitch-CORP</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Titan Marketplace</div>
+          <p class="project-desc">
+            Plateforme marketplace multi-domaines : gestion de commandes restaurant et achat/vente immobilier.
+          </p>
+          <ul class="project-features">
+            <li>Refactorisation des modules Food & Event</li>
+            <li>API REST avec Java Spring Boot</li>
+            <li>Système de messagerie interne intégré</li>
+            <li>Déploiement avec Docker Compose</li>
+            <li>Gestion des images via MinIO</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-tag">Spring Boot</span>
+            <span class="stack-tag">Java</span>
+            <span class="stack-tag">Docker Compose</span>
+            <span class="stack-tag">MinIO</span>
+            <span class="stack-tag">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <a href="https://github.com/Rich-123-source" target="_blank" class="project-link">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Code source
+          </a>
+        </div>
+      </div>
+
+      <!-- InteliDoc -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📄</div>
+          <span class="project-badge badge-perso">Projet personnel</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">InteliDoc</div>
+          <p class="project-desc">
+            Application full-stack de gestion et génération de documents juridiques, administratifs et d'entreprise à partir de modèles prédéfinis.
+          </p>
+          <ul class="project-features">
+            <li>Génération depuis modèles avec formulaire dynamique</li>
+            <li>Prévisualisation + téléchargement Word / PDF</li>
+            <li>Partage collaboratif et notifications</li>
+            <li>Stockage sécurisé des fichiers via MinIO</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-tag">Spring Boot 4.0.2</span>
+            <span class="stack-tag">Java 21</span>
+            <span class="stack-tag">React</span>
+            <span class="stack-tag">PostgreSQL 16</span>
+            <span class="stack-tag">MinIO</span>
+            <span class="stack-tag">Docker</span>
+            <span class="stack-tag">Swagger</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <a href="https://github.com/Rich-123-source" target="_blank" class="project-link">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Code source
+          </a>
+        </div>
+      </div>
+
+      <!-- SOPHIA -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🎓</div>
+          <span class="project-badge badge-perso">Projet personnel</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">SOPHIA</div>
+          <p class="project-desc">
+            Système complet de gestion de paiements scolaires avec génération automatique de reçus PDF professionnels.
+          </p>
+          <ul class="project-features">
+            <li>CRUD élèves avec matricule auto-généré (EL25XXX)</li>
+            <li>Gestion des paiements + numérotation automatique</li>
+            <li>Génération asynchrone de PDFs (75% plus rapide)</li>
+            <li>Recherche par nom, matricule, sexe</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-tag">Spring Boot</span>
+            <span class="stack-tag">Java</span>
+            <span class="stack-tag">PostgreSQL</span>
+            <span class="stack-tag">PDF Generation</span>
+            <span class="stack-tag">REST API</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <a href="https://github.com/Rich-123-source" target="_blank" class="project-link">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Code source
+          </a>
+        </div>
+      </div>
+
+      <!-- Distrisys -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📊</div>
+          <span class="project-badge badge-academic">TP Académique</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Distrisys — Système Décisionnel</div>
+          <p class="project-desc">
+            Mise en place d'un entrepôt de données et d'un cube OLAP pour une société fictive de distribution d'électroménager. Réalisé dans le cadre de l'UE Outil décisionnel.
+          </p>
+          <ul class="project-features">
+            <li>Modélisation dimensionnelle (approche Kimball) — tables de faits & dimensions</li>
+            <li>Entrepôt de données DistrisysDW sous SQL Server 2012</li>
+            <li>Cube OLAP avec SSAS — groupe de mesures Facture (CA, marge, coûts, quantités)</li>
+            <li>Exploration via SSDT/SSMS + intégration Excel / Reporting Services</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-tag">SQL Server 2012</span>
+            <span class="stack-tag">SSAS</span>
+            <span class="stack-tag">SSIS</span>
+            <span class="stack-tag">SSMS</span>
+            <span class="stack-tag">Visual Studio SSDT</span>
+            <span class="stack-tag">OLAP</span>
+            <span class="stack-tag">Data Warehouse</span>
+            <span class="stack-tag">Kimball</span>
+          </div>
+        </div>
+        <div class="project-footer">
+          <a href="https://github.com/Rich-123-source" target="_blank" class="project-link">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            Code source
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section id="experiences">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Expériences</div>
+      <h2>Au-delà du <span>code</span></h2>
+      <p class="section-desc">Des expériences qui forgent un développeur complet : technique, humain et citoyen.</p>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-card full-width">
+        <div class="exp-icon">🏆</div>
+        <div class="exp-title">Innovation Crunch Time — 4ème Édition</div>
+        <div class="exp-org">École Polytechnique de Lomé · Université de Lomé · 09-13 mars 2026</div>
+        <p class="exp-desc">
+          Hackathon d'innovation organisé par l'EPL. Notre équipe a travaillé sur le projet <strong style="color:var(--blue-light)">Foyer Apeli Connecté & Intelligent</strong> : transformation d'un foyer biomasse en système IoT + IA. 
+          Développement d'une API REST (.NET), intégration ESP32 avec capteurs de température et poids, assistant culinaire IA avec RAG et serveur MCP, dashboard temps réel déployé sur <em>apeli-elephant.me</em>.
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag">IoT</span>
+          <span class="exp-tag">Intelligence Artificielle</span>
+          <span class="exp-tag">RAG</span>
+          <span class="exp-tag">MCP</span>
+          <span class="exp-tag">ESP32</span>
+          <span class="exp-tag">Innovation</span>
+          <span class="exp-tag">Travail en équipe</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">🌟</div>
+        <div class="exp-title">Camp de Formation Intensive — Leadership</div>
+        <div class="exp-org">Nehemiah Education / Compassion International Togo · Décembre 2024 & 2025</div>
+        <p class="exp-desc">
+          Formation immersive sur le leadership, l'entrepreneuriat, la citoyenneté et le vivre-ensemble. Thème 2025 : <em>"Des jeunes leaders, des étincelles enflammées pour faire la différence"</em>.
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag">Leadership</span>
+          <span class="exp-tag">Citoyenneté</span>
+          <span class="exp-tag">Entrepreneuriat</span>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-icon">🚀</div>
+        <div class="exp-title">Stage — Développeur Back-end</div>
+        <div class="exp-org">Nitch-CORP (Startup) · Juillet – Décembre 2025</div>
+        <p class="exp-desc">
+          Stage obtenu par démarche proactive. Intégration dans une équipe agile travaillant sur l'écosystème de produits Titan (Chat + Marketplace). Contributions directes sur des produits réels.
+        </p>
+        <div class="exp-tags">
+          <span class="exp-tag">Agile</span>
+          <span class="exp-tag">Spring Boot</span>
+          <span class="exp-tag">Startup</span>
+          <span class="exp-tag">Équipe internationale</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="formation">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Formation</div>
+      <h2>Mon <span>parcours</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2023 — 2026 (en cours)</div>
+        <div class="timeline-title">Licence Professionnelle — Génie Logiciel</div>
+        <div class="timeline-org">École Polytechnique de Lomé · Université de Lomé, Togo</div>
+        <p class="timeline-desc">Spécialisation en développement logiciel, bases de données, architectures système et ingénierie logicielle.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2023</div>
+        <div class="timeline-title">Baccalauréat Scientifique — Série C</div>
+        <div class="timeline-org">Lycée du 2 Février, Lomé, Togo</div>
+        <p class="timeline-desc">Baccalauréat scientifique avec spécialité mathématiques.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mars 2026</div>
+        <div class="timeline-title">Crunch Time 4 — Hackathon Innovation</div>
+        <div class="timeline-org">École Polytechnique de Lomé</div>
+        <p class="timeline-desc">Participation au hackathon d'innovation : conception d'un foyer intelligent IoT + IA en 5 jours intensifs.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Déc. 2024 & 2025</div>
+        <div class="timeline-title">Formations Leadership & Citoyenneté</div>
+        <div class="timeline-org">Nehemiah Education / Compassion International Togo</div>
+        <p class="timeline-desc">Formations immersives sur le leadership, l'entrepreneuriat social, l'intraprenariat et les valeurs d'excellence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Contact</div>
+      <h2>Travaillons <span>ensemble</span></h2>
+      <p class="section-desc">Je suis ouvert à toute opportunité de stage de fin d'études. N'hésitez pas à me contacter !</p>
+    </div>
+    <div class="contact-inner">
+      <div>
+        <div class="contact-info">
+          <a href="/cdn-cgi/l/email-protection#a4d6cdc7ccc5d6c0d0c7ccc5d7d7c1c9c595e4c3c9c5cdc88ac7cbc9" class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-detail">
+              <div class="contact-label">Email</div>
+              <div class="contact-value"><span class="__cf_email__" data-cfemail="f183989299908395859299908282949c90c0b1969c90989ddf929e9c">[email&#160;protected]</span></div>
+            </div>
+          </a>
+          <a href="tel:+22892083849" class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div class="contact-detail">
+              <div class="contact-label">Téléphone</div>
+              <div class="contact-value">+228 92 08 38 49</div>
+            </div>
+          </a>
+          <a href="https://github.com/Rich-123-source" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="#7a94b8" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.6-4.04-1.6-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48 1 .1-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.57C20.56 21.79 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-label">GitHub</div>
+              <div class="contact-value">github.com/Rich-123-source</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/richardtchassema" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="#7a94b8" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.37 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value">linkedin.com/in/richardtchassema</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-title">Envoyer un message</div>
+        <div class="form-group">
+          <label class="form-label">Nom</label>
+          <input type="text" class="form-input" placeholder="Votre nom complet" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="votre@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Décrivez votre opportunité ou votre projet..."></textarea>
+        </div>
+        <a href="/cdn-cgi/l/email-protection#35475c565d54475141565d54464650585404755258545c591b565a58" class="btn-primary" style="width:100%;text-align:center;display:block;">
+          Envoyer via Email
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-text">
+    © 2026 <span>Tchassema Abalakata</span> · Développé avec passion depuis Lomé, Togo 🇹🇬
+  </p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .skill-category, .exp-card, .timeline-item, .info-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Nav active link
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.pageYOffset;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 80;
+      const sectionHeight = section.offsetHeight;
+      const i
